@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Painel do Espaço Android</title>
+<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0e0a30"><link rel="icon" href="icone-192.png">
+<style>
+@font-face{font-family:Anton;src:url(anton.woff2)}@font-face{font-family:Montserrat;font-weight:500;src:url(montserrat-500.woff2)}@font-face{font-family:Montserrat;font-weight:700;src:url(montserrat-700.woff2)}
+:root{color-scheme:dark;--bg:#0e0a30;--deep:#090620;--panel:#1c1552;--line:#3a2f86;--ink:#f5f2ff;--soft:#c3bbec;--moon:#ffd08a}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Montserrat,system-ui,sans-serif}
+header{background:linear-gradient(110deg,#5a1fa6,#2b2fc4);padding:26px max(16px,calc(50vw - 340px))}main{max-width:712px;margin:auto;padding:22px 16px 60px;display:grid;gap:18px}
+h1,h2{font:400 34px/1.1 Anton,sans-serif;margin:0}h2{font-size:23px}p{margin:0}a{color:var(--moon)}[hidden]{display:none!important}
+section,form{background:var(--panel);border-radius:22px;padding:20px;display:grid;gap:14px}label{display:grid;gap:5px;font-size:14px;font-weight:700}small{font-weight:500;color:var(--soft);font-size:13px}
+input,select,textarea{font:500 16px Montserrat,sans-serif;color:inherit;width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--deep)}
+.btn{font:700 16px Montserrat,sans-serif;min-height:48px;padding:10px 22px;border:0;border-radius:24px;background:var(--moon);color:#1d1238;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.btn.alt{background:#33287f;color:var(--ink)}.btn:disabled{opacity:.5}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+:focus-visible{outline:3px solid var(--moon);outline-offset:2px}
+#capa{width:100%;border-radius:14px;aspect-ratio:16/9;object-fit:cover}
+.app{border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:12px}.item{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center}.item img{width:110px;border-radius:10px;aspect-ratio:16/9;object-fit:cover}
+.link{border:0;background:none;color:var(--moon);font:700 14px Montserrat,sans-serif;min-height:44px;padding:0 6px;cursor:pointer}
+#msg{border-radius:16px;padding:14px 18px;background:var(--ink);color:#1d1238;font-weight:700}ol{margin:0;padding-left:20px}code{overflow-wrap:anywhere;color:var(--moon)}
+</style></head><body>
+<header><h1>Painel</h1><p>Vídeo novo entra sozinho. Aqui você corrige, anexa arquivos ou publica na hora.</p></header>
+<main>
+<div id="msg" role="status" hidden></div>
+<section id="entrar" hidden><h2>Ligar este aparelho</h2><p>Só na primeira vez. É a chave que deixa este painel salvar no seu projeto do GitHub.</p>
+<ol><li>Abra a <a target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new?name=Painel+Espa%C3%A7o+Android&description=Publicar+pelo+painel&expires_in=365&contents=write">página de chave do GitHub</a>.</li><li>Em Repository access, marque <b>Only select repositories</b> e escolha <b>espacoandroid-site</b>.</li><li>Em Permissions, confira se <b>Contents</b> está em <b>Read and write</b>.</li><li>Clique em Generate token, copie e cole aqui.</li></ol>
+<label>Chave do GitHub<input id="chave" type="password" autocomplete="off" placeholder="github_pat_..."><small>Fica guardada só neste aparelho. Não mande para ninguém, nem no chat.</small></label><button class="btn" id="ligar">Ligar</button></section>
+<form id="f" hidden><h2 id="ft">Novo vídeo</h2>
+<label>Link do vídeo no YouTube<input id="link" inputmode="url" required placeholder="https://youtu.be/..."></label><img id="capa" alt="Capa do vídeo" hidden>
+<label>Título<input id="titulo" required maxlength="140"></label>
+<div class="two"><label>Categoria<select id="cat"><option>Câmera<option>Música<option>Personalização<option>Áudio<option>Análises</select></label><label>Duração<input id="dur" placeholder="8:30" pattern="[0-9:]*" maxlength="8"></label></div>
+<label>Descrição curta<textarea id="desc" rows="2" maxlength="220"></textarea><small>Aparece quando ele for o último vídeo. Pode deixar vazio.</small></label>
+<h2>Downloads do vídeo</h2><div id="apps" style="display:grid;gap:12px"></div><button type="button" class="btn alt" id="mais">Adicionar app ou arquivo</button>
+<div class="row"><button class="btn" id="pub">Publicar no site</button><button type="button" class="btn alt" id="limpa">Limpar</button></div><small>Cada publicação gasta créditos do Netlify. Confira tudo antes.</small></form>
+<section id="lista" hidden><h2>Vídeos adicionados</h2><div id="itens" style="display:grid;gap:16px"></div><button class="link" id="sair" style="justify-self:start">Desligar este aparelho</button></section>
+</main>
+<script>
+{
+const REPO='joaovianayt/espacoandroid-site',API='https://api.github.com/repos/'+REPO,SITE='https://espacoandroid.netlify.app/',MAX=40;
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
+let tk='';try{tk=localStorage.eaChave||''}catch{}
+let dados={videos:[]},edit=null,apps=[];
+const msg=(h,html)=>{$('msg').hidden=!h;if(html)$('msg').innerHTML=h;else $('msg').textContent=h;if(h)$('msg').scrollIntoView({block:'nearest'})};
+const gh=async(p,o={})=>{const r=await fetch(API+p,{...o,cache:'no-store',headers:{Authorization:'Bearer '+tk,Accept:'application/vnd.github+json',...(o.body?{'Content-Type':'application/json'}:{})}});
+if(!r.ok)throw Object.assign(Error(r.status),{s:r.status});return r.status==204?null:r.json()};
+const post=(p,b,m='POST')=>gh(p,{method:m,body:JSON.stringify(b)});
+const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
+const vid=u=>(u.match(/(?:v=|youtu\.be\/|shorts\/|live\/|embed\/)([\w-]{11})/)||u.match(/^([\w-]{11})$/)||[])[1];
+const tam=n=>n<1e6?Math.max(1,Math.round(n/1e3))+' KB':(n/1e6).toFixed(1).replace('.',',')+' MB';
+const b64=f=>new Promise((a,b)=>{const r=new FileReader();r.onload=()=>a(r.result.split(',')[1]||'');r.onerror=b;r.readAsDataURL(f)});
+const u8=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt()));
+const le=async()=>{const base=(await gh('/git/ref/heads/main')).object.sha;let d={videos:[]};try{d=JSON.parse(u8((await gh('/contents/site/conteudo.json?ref='+base)).content))}catch(e){if(e.s!=404)throw e}d.videos??=[];return{base,d}};
+
+const desenha=()=>{$('apps').innerHTML=apps.map((a,i)=>`<div class="app"><label>Nome<input id="n${i}" data-k="nome" data-i="${i}" value="${esc(a.nome)}" maxlength="60" placeholder="GCam LMC 8.8"></label><label>Observação<input id="o${i}" data-k="nota" data-i="${i}" value="${esc(a.nota)}" maxlength="120" placeholder="Versão, para qual Android..."></label>
+<label>Arquivo<input id="q${i}" type="file" data-i="${i}" accept=".apk,.xml,.agc,.zip,.apks,.apkm,.xapk"><small>${a.file?esc(a.file.name)+', '+tam(a.file.size):a.url?.startsWith('arquivos/')?'No site: '+esc(a.url.slice(9)):'Até '+MAX+' MB. Maior que isso, use o link.'}</small></label>
+<label>Ou link<input id="u${i}" data-k="url" data-i="${i}" inputmode="url" value="${a.url?.startsWith('arquivos/')?'':esc(a.url)}" placeholder="https://..."></label><button type="button" class="link" data-tira="${i}" style="justify-self:start">Remover este download</button></div>`).join('')};
+$('apps').oninput=e=>{const{k,i}=e.target.dataset;if(k)apps[i][k]=e.target.value};
+$('apps').onchange=e=>{if(e.target.type!='file')return;const a=apps[e.target.dataset.i],f=e.target.files[0];if(!f)return;if(f.size>MAX*1e6){msg(`Esse arquivo tem ${tam(f.size)}. O limite é ${MAX} MB: coloque em um link, como MediaFire ou Drive.`);e.target.value='';return}a.file=f;a.nome||=f.name.replace(/\.\w+$/,'');desenha()};
+$('apps').onclick=e=>{const i=e.target.dataset.tira;if(i!=null){apps.splice(i,1);desenha()}};
+$('mais').onclick=()=>{apps.push({nome:'',nota:'',url:''});desenha();$('n'+(apps.length-1)).focus()};
+let ultimo='';
+const capa=async()=>{const id=vid($('link').value.trim());$('capa').hidden=!id;if(!id||id==ultimo)return;ultimo=id;$('capa').src=`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+if(!$('titulo').value)try{const j=await(await fetch('https://noembed.com/embed?url='+encodeURIComponent('https://www.youtube.com/watch?v='+id))).json();if(j.title&&!$('titulo').value)$('titulo').value=j.title.slice(0,140)}catch{}};
+$('link').oninput=capa;
+const limpa=()=>{edit=null;ultimo='';$('f').reset();apps=[];desenha();$('capa').hidden=true;$('ft').textContent='Novo vídeo';$('pub').textContent='Publicar no site'};$('limpa').onclick=limpa;
+const itens=()=>{$('itens').innerHTML=dados.videos.map(v=>`<div class="item"><img alt="" src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg"><div><b>${esc(v.titulo)}</b><br>${v.chave?`<code>${SITE.slice(8)}#baixar-${esc(v.chave)}</code><br>`:''}<button class="link" data-e="${esc(v.id)}">Editar</button><button class="link" data-x="${esc(v.id)}">Excluir</button></div></div>`).join('')||'<p>Nada ainda. Os vídeos novos aparecem aqui.</p>'};
+
+// um único commit com o arquivo e a lista: uma publicação só no Netlify
+const grava=async(muda,texto,novos=[])=>{const{base,d}=await le();const sai=muda(d)||[];const c=await gh('/git/commits/'+base);const tree=[];
+for(const n of novos){const b=await post('/git/blobs',{content:await b64(n.file),encoding:'base64'});tree.push({path:'site/'+n.url,mode:'100644',type:'blob',sha:b.sha})}
+if(sai.length){const tem=(await gh('/git/trees/'+c.tree.sha+'?recursive=1')).tree.map(x=>x.path);for(const p of sai)if(tem.includes('site/'+p))tree.push({path:'site/'+p,mode:'100644',type:'blob',sha:null})}
+tree.push({path:'site/conteudo.json',mode:'100644',type:'blob',content:JSON.stringify(d,null,1)+'\n'});
+const t=await post('/git/trees',{base_tree:c.tree.sha,tree}),k=await post('/git/commits',{message:texto,tree:t.sha,parents:[base]});await post('/git/refs/heads/main',{sha:k.sha},'PATCH');dados=d;itens()};
+const erro=e=>msg(e.s==401||e.s==403||e.s==404?'O GitHub recusou a chave. Ela pode ter vencido ou não ter permissão no espacoandroid-site. Desligue este aparelho e ligue de novo.':e.s==409||e.s==422?'O projeto mudou enquanto você publicava. Tente de novo.':'Não consegui publicar. Confira a internet e tente de novo.');
+const espera=async(id,quer)=>{for(let i=0;i<40;i++){await new Promise(r=>setTimeout(r,5000));try{const j=await(await fetch('conteudo.json?'+Date.now(),{cache:'no-store'})).json();const v=j.videos.find(v=>v.id==id);if(quer?JSON.stringify(v)==quer:!v)return true}catch{}}return false};
+$('f').onsubmit=async e=>{e.preventDefault();const id=vid($('link').value.trim());if(!id)return msg('Esse link não parece ser de um vídeo do YouTube.');
+for(const a of apps){if(!a.nome?.trim())return msg('Coloque o nome de cada app.');a.url=(a.url||'').trim();if(!a.file&&!/^https:\/\/\S+$/.test(a.url)&&!a.url.startsWith('arquivos/'))return msg(`Escolha um arquivo ou cole um link que comece com https:// em "${a.nome}".`)}
+$('pub').disabled=true;msg('Publicando. Não feche esta página.');
+try{const novos=[],lista=apps.map((a,i)=>{const o={nome:a.nome.trim(),nota:(a.nota||'').trim(),url:a.url};if(a.file){const x=a.file.name.match(/\.(\w+)$/)?.[1].toLowerCase()||'zip';o.url=`arquivos/${slug(a.nome)||'app'}-${Date.now().toString(36)}${i}.${x}`;o.tam=tam(a.file.size);novos.push({file:a.file,url:o.url})}else if(a.tam&&a.url.startsWith('arquivos/'))o.tam=a.tam;return o});
+let v;await grava(d=>{const era=d.videos.find(x=>x.id==(edit||id)),dono=new Set(d.videos.filter(x=>x!==era).map(x=>x.chave));let ch='';if(lista.length){ch=era?.chave||slug(lista[0].nome)||'app';const b=ch;for(let n=2;dono.has(ch);n++)ch=b+'-'+n}
+v={id,titulo:$('titulo').value.trim(),capa:(lista[0]?.nome||$('titulo').value).trim().slice(0,28),cat:$('cat').value,ano:era?.ano||new Date().getFullYear(),dur:$('dur').value.trim(),desc:$('desc').value.trim(),chave:ch,apps:lista};
+const p=era?d.videos.indexOf(era):0;if(era)d.videos[p]=v;else d.videos.unshift(v);if(d.ignorar)d.ignorar=d.ignorar.filter(y=>y!=id);const usa=lista.map(a=>a.url);return(era?.apps||[]).map(a=>a.url).filter(u=>u.startsWith('arquivos/')&&!usa.includes(u))},(edit?'Atualiza: ':'Novo vídeo: ')+$('titulo').value.trim(),novos);
+limpa();const l=v.chave?SITE+'#baixar-'+v.chave:SITE;msg('Enviado! O Netlify está colocando no ar, leva cerca de um minuto.');
+const ok=await espera(id,JSON.stringify(v));msg(`${ok?'No ar!':'Enviado, mas o site ainda não atualizou. Veja de novo em alguns minutos.'} Link para a descrição do vídeo:<br><span style="overflow-wrap:anywhere">${esc(l)}</span><br><button class="btn alt" id="cop" style="margin-top:10px">Copiar link</button>`,true);
+$('cop').onclick=()=>navigator.clipboard.writeText(l).then(()=>$('cop').textContent='Copiado')}catch(x){erro(x)}$('pub').disabled=false};
+$('itens').onclick=async e=>{const b=e.target,{e:ed,x}=b.dataset;if(ed){const v=dados.videos.find(v=>v.id==ed);limpa();edit=ed;ultimo=ed;$('link').value='https://youtu.be/'+v.id;$('titulo').value=v.titulo;$('cat').value=v.cat;$('dur').value=v.dur||'';$('desc').value=v.desc||'';apps=(v.apps||[]).map(a=>({...a}));desenha();$('capa').src=`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;$('capa').hidden=false;$('ft').textContent='Editar vídeo';$('pub').textContent='Salvar mudanças';$('f').scrollIntoView()}
+if(x){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Toque de novo para excluir';setTimeout(()=>{delete b.dataset.ok;b.textContent='Excluir'},4000);return}
+b.disabled=true;msg('Excluindo...');try{await grava(d=>{const v=d.videos.find(v=>v.id==x);d.videos=d.videos.filter(y=>y!==v);d.ignorar=[...new Set([...(d.ignorar||[]),x])];return(v?.apps||[]).map(a=>a.url).filter(u=>u.startsWith('arquivos/'))},'Remove vídeo '+x);msg('Excluído. Sai do site em cerca de um minuto.');if(edit==x)limpa()}catch(y){erro(y)}}};
+const abre=async()=>{if(!tk){$('entrar').hidden=false;return}try{dados=(await le()).d;$('entrar').hidden=true;$('f').hidden=$('lista').hidden=false;itens();desenha();return true}catch(e){$('lista').hidden=e.s?true:false;$('entrar').hidden=!e.s;erro(e)}};
+$('ligar').onclick=async()=>{tk=$('chave').value.trim();if(!tk)return;$('ligar').disabled=true;if(await abre()){try{localStorage.eaChave=tk}catch{}$('chave').value='';msg('Aparelho ligado. Pode publicar.')}$('ligar').disabled=false};
+$('sair').onclick=()=>{try{localStorage.removeItem('eaChave')}catch{}location.reload()};
+abre();
+}
+</script></body></html>

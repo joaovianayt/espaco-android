@@ -1,0 +1,22 @@
+name: Vídeo novo do canal
+on:
+  schedule:
+    - cron: '23 */3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: video-novo
+jobs:
+  procurar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: node robo/video-novo.mjs
+      - run: |
+          git diff --quiet site/conteudo.json && exit 0
+          git config user.name "Robô do Espaço Android"
+          git config user.email "robo@users.noreply.github.com"
+          git commit -m "Vídeo novo do canal" site/conteudo.json
+          git pull --rebase
+          git push

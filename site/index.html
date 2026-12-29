@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Espaço Android</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e0a30">
+<meta name="description" content="App do canal Espaço Android: vídeos, downloads dos apps, dicas de Android passo a passo e ofertas.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Espaço Android">
+<script src="ponte.js"></script>
+<style>
+@font-face{font-family:Anton;src:url(anton.woff2)}
+@font-face{font-family:Montserrat;font-weight:500;src:url(montserrat-500.woff2)}
+@font-face{font-family:Montserrat;font-weight:700;src:url(montserrat-700.woff2)}
+:root{--topo:env(safe-area-inset-top,0px)}.no-app .so-site{display:none!important}
+html{-webkit-text-size-adjust:100%}body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:#0000}input,textarea{-webkit-user-select:text;user-select:text}
+main>section:not(#v-inicio){padding-top:var(--topo)}#v-ofertas{background:linear-gradient(var(--violet) var(--topo),#0000 0)}
+.thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+:root{color-scheme:dark;--bg:#0e0a30;--deep:#090620;--panel:#1c1552;--line:#3a2f86;--violet:#5a1fa6;--ink:#f5f2ff;--soft:#c3bbec;--moon:#ffd08a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+h1,h2{font:400 36px/1.08 Anton,Impact,sans-serif;margin:0;letter-spacing:.01em}h2{font-size:28px}h3{font-size:17px;line-height:1.3;margin:0}p{margin:0}
+a{color:var(--moon)}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--moon);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1120px;margin:auto;padding:28px max(16px,4vw)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 20px;border:0;border-radius:23px;background:var(--moon);color:#1d1238;font-weight:700;text-decoration:none;cursor:pointer;position:relative;overflow:hidden;transition:transform .2s}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#fff0 35%,#fff9 50%,#fff0 65%);transform:translateX(-110%)}.btn:hover{transform:translateY(-2px)}.btn:hover::after{transform:translateX(110%);transition:transform .6s}.btn:active{transform:scale(.96)}
+@keyframes in{from{opacity:0;transform:translateY(18px)}}
+.btn.alt{background:#33287f;color:var(--ink)}
+.soft{color:var(--soft)}.small{font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.between{justify-content:space-between}
+input,select,textarea{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--deep);font-size:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#a59be0"/></linearGradient>
+<linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3a2f86"/><stop offset="1" stop-color="#0b0726"/></linearGradient>
+<linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8f7bff"/><stop offset=".55" stop-color="#3a22b0"/><stop offset="1" stop-color="#120a44"/></linearGradient>
+<linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe3b0"/><stop offset="1" stop-color="#ef9a55"/></linearGradient></defs></svg>
+<main>
+
+<section id="v-inicio">
+<style>
+#v-inicio{overflow-x:clip}.hero{position:relative;overflow:hidden;background:radial-gradient(60% 80% at 8% 20%,#8a2bc9,#8a2bc900),radial-gradient(50% 70% at 70% 90%,#3b36e0,#3b36e000),linear-gradient(110deg,#45138a,#17106b 70%)}
+.hero svg{position:absolute;display:block}.sky{inset:0;width:100%;height:100%}
+.heroi{position:absolute;width:min(40vw,440px);aspect-ratio:1096/1208;right:max(5vw,calc(50vw - 520px));top:26px;animation:sobe 8s ease-in-out infinite;will-change:transform}
+.heroi img{position:absolute;inset:0;width:100%;height:100%}
+.moon{width:133.3%;left:-16.65%;top:54.6%;transform:translateY(-50%)}
+.astro{width:31%;left:-15%;bottom:4%;animation:float 7s ease-in-out infinite;will-change:transform}
+.hero h1 em{font-style:normal;white-space:nowrap}.hero h1 b{display:inline-block;font-weight:400;animation:letra .6s calc(var(--i)*60ms) cubic-bezier(.2,1.5,.4,1) backwards}
+.hero h1 span{animation:abre .9s backwards}
+@keyframes letra{from{opacity:0;transform:translateY(.45em) rotate(6deg)}}
+.hero .wrap{pointer-events:none}.hero .wrap>*{pointer-events:auto}.hero h1{cursor:default}
+.hero h1 i{display:inline-block;font-style:normal;transition:transform .55s cubic-bezier(.2,2,.4,1),color .5s}
+.hero h1 b:hover i{transform:translateY(-.1em) rotate(-5deg);color:var(--moon);transition-duration:.15s}
+.hero h1 b:hover+b i,.hero h1 b:has(+b:hover) i{transform:translateY(-.045em);transition-duration:.2s}
+.astro{cursor:pointer}.astro:hover .wave{animation-duration:.45s}.giro{transform-origin:0 20px}.gira .giro{animation:giro 1.1s cubic-bezier(.4,0,.2,1)}
+@keyframes giro{0%{transform:none}15%{transform:translateY(14px) scale(.96)}60%{transform:translateY(-34px) rotate(300deg) scale(1.1)}100%{transform:rotate(360deg)}}
+@keyframes abre{from{opacity:0;letter-spacing:.6em}}
+.perna{transform-origin:0 80px;animation:perna 3.5s ease-in-out infinite alternate}@keyframes perna{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+.brilho{animation:brilho 5s ease-in-out infinite}@keyframes brilho{0%,60%,100%{transform:none;opacity:1}75%{transform:translate(26px,6px);opacity:.5}}
+@keyframes sobe{50%{transform:translateY(-10px)}}
+.wave{transform-origin:-38px -8px;animation:wave 2.6s ease-in-out infinite alternate}
+.ring{width:clamp(84px,11vw,140px);left:45%;top:8px;animation:drift 11s ease-in-out infinite alternate-reverse}
+.tw{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite alternate}
+.shoot{position:absolute;top:12%;left:58%;width:150px;height:2px;background:linear-gradient(90deg,#fff,#fff0);transform:rotate(-28deg);opacity:0;animation:shoot 8s 1.5s linear infinite}
+#mudo{position:absolute;z-index:2;right:12px;top:calc(12px + var(--topo));width:44px;height:44px;border:0;border-radius:50%;background:#090620a6;cursor:pointer;padding:11px;transition:transform .2s}#mudo:active{transform:scale(.9)}#mudo svg{position:static;width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#mudo .x,#mudo[aria-pressed=true] .o{display:none}#mudo[aria-pressed=true] .x{display:inline}
+.horizon{position:absolute;left:-20%;right:-20%;bottom:-250px;height:300px;border-radius:50%;background:var(--bg);box-shadow:0 -3px 0 #b69aff,0 -14px 70px #8a4dff}
+@keyframes float{0%,100%{transform:translate(0,-8px) rotate(-5deg)}35%{transform:translate(-7px,8px) rotate(3deg)}70%{transform:translate(5px,13px) rotate(7deg)}}
+@keyframes wave{to{transform:rotate(16deg)}}
+@keyframes drift{to{transform:translate(-12px,10px)}}
+@keyframes tw{from{opacity:.15;transform:scale(.6)}}
+@keyframes shoot{0%{opacity:0;transform:rotate(-28deg) translateX(0)}2%{opacity:1}8%,100%{opacity:0;transform:rotate(-28deg) translateX(-520px)}}
+.hero .wrap{position:relative;z-index:1;min-height:540px;display:flex;flex-direction:column;justify-content:center;gap:18px;align-items:flex-start;padding-bottom:80px}
+.hero h1{font-size:clamp(76px,13vw,150px);line-height:.95;text-transform:uppercase}
+.hero h1 span{display:block;font:700 .22em/1.6 Montserrat,sans-serif;letter-spacing:.32em}
+.hero p{max-width:min(21em,42vw);font-size:18px}.hero .wrap>*{animation:in .7s backwards}.hero .wrap>:nth-child(2){animation-delay:.12s}.hero .wrap>:nth-child(3){animation-delay:.22s}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center}.nums b{display:block;font:400 clamp(30px,6vw,54px)/1.1 Anton,Impact,sans-serif;color:var(--moon)}
+.tape{overflow:hidden;background:var(--violet);padding:12px 0;transform:rotate(-1.2deg) scale(1.02);margin:14px 0}.tape div{display:flex;width:max-content;animation:tape 26s linear infinite}.tape span{font:400 20px/1.3 Anton,Impact,sans-serif;text-transform:uppercase;padding-right:44px;white-space:nowrap}
+@keyframes tape{to{transform:translateX(-50%)}}
+.latest{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;margin-top:18px;border-radius:26px;overflow:hidden;background:var(--panel)}
+.latest .cover{border-radius:0;aspect-ratio:16/10}.latest>div{padding:26px}.latest .play{opacity:1;transform:none}.latest .play::before{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #fff;animation:pulse 2s ease-out infinite}
+@keyframes pulse{to{transform:scale(1.7);opacity:0}}
+.rank{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:18px;padding:6px 2px 14px;scrollbar-width:none}
+.rank>div{flex:none;width:min(78vw,330px);scroll-snap-align:start;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start}
+.rank>div>b{font:400 120px/1 Anton,Impact,sans-serif;color:var(--bg);-webkit-text-stroke:3px #7d6be0;margin-right:-10px}
+.arrows{display:flex;gap:8px}.icon{width:44px;height:44px;border:0;border-radius:50%;background:var(--panel);cursor:pointer;font-size:20px}
+.nets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.nets a{border-radius:20px;padding:22px;color:var(--ink);text-decoration:none;transition:transform .25s}.nets a:hover{transform:translateY(-5px)}.nets b{display:block;font:400 24px/1.3 Anton,Impact,sans-serif}.nets span{overflow-wrap:anywhere}
+@media(max-width:640px){.latest,.nets{grid-template-columns:minmax(0,1fr)}.heroi{width:270px;right:calc(50% - 150px);top:calc(20px + var(--topo))}.hero .wrap{min-height:0;padding-top:calc(334px + var(--topo))}.hero p{max-width:none}.ring{left:14px;top:calc(26px + var(--topo));width:66px}.latest>div{padding:20px}.nums .small{font-size:13px}}
+</style>
+<div class="hero" id="hero">
+<svg class="sky" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="stars" fill="#fff"></g></svg>
+<div id="tws" aria-hidden="true"></div><i class="shoot"></i>
+<svg class="ring" viewBox="0 0 140 100" aria-hidden="true"><path d="M20 70C-8 92 40 88 88 62S148 10 112 26" fill="none" stroke="#c9a6ff" stroke-width="7" opacity=".6"/><circle cx="68" cy="50" r="32" fill="url(#gg)"/><path d="M20 70C10 84 42 82 88 60S140 16 112 26" fill="none" stroke="#e6d4ff" stroke-width="7" stroke-linecap="round" stroke-dasharray="118 200"/></svg>
+<div class="heroi"><svg class="moon" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="196" fill="#ffd08a" opacity=".1"/><circle cx="200" cy="200" r="174" fill="#ffd08a" opacity=".16"/><circle cx="200" cy="200" r="150" fill="url(#gm)"/><g fill="#e29150" opacity=".6"><circle cx="130" cy="130" r="25"/><circle cx="98" cy="225" r="15"/><circle cx="165" cy="300" r="30"/><circle cx="225" cy="90" r="13"/><circle cx="290" cy="270" r="20"/></g><g fill="#ffdca3"><circle cx="134" cy="134" r="20"/><circle cx="101" cy="228" r="11"/><circle cx="170" cy="305" r="24"/><circle cx="294" cy="274" r="15"/></g></svg>
+<img src="joao.webp" width="900" height="992" alt="João Viana, do Espaço Android, sorrindo com fone de ouvido branco"><svg class="astro" viewBox="-150 -160 300 380" overflow="visible" aria-hidden="true"><g class="giro"><g stroke-linecap="round" stroke-linejoin="round" transform="rotate(10)">
+<rect x="-70" y="-42" width="140" height="130" rx="22" fill="#6f63c4"/><path d="M-58 90v18M58 90v18" stroke="#4b3fa3" stroke-width="16"/>
+<g class="wave"><path d="M-38-6Q-94 10-112-42" fill="none" stroke="url(#gw)" stroke-width="36"/><path d="M-98-24l-26 6" stroke="#6d5bff" stroke-width="8"/><circle cx="-114" cy="-50" r="20" fill="#7d6be0"/></g>
+<path d="M40-6Q92 32 122 4" fill="none" stroke="#d5cff5" stroke-width="36"/><circle cx="126" cy="0" r="20" fill="#7d6be0"/>
+<g class="perna"><path d="M-22 82Q-32 134-62 158M22 82Q44 128 32 180" fill="none" stroke="#cfc9f2" stroke-width="42"/><path d="M-52 122l26 22M18 142h38" stroke="#6d5bff" stroke-width="8"/>
+<path d="M-82 160l32 14M14 190h38" stroke="#7d6be0" stroke-width="24"/></g>
+<rect x="-52" y="-34" width="104" height="128" rx="38" fill="url(#gw)"/><path d="M-50 70Q0 88 50 70" fill="none" stroke="#6d5bff" stroke-width="7"/>
+<rect x="-30" y="12" width="60" height="42" rx="9" fill="#231770"/><circle cx="-15" cy="33" r="8" fill="#ffd08a"/><path d="M3 27h17M3 39h12" stroke="#c3bbec" stroke-width="5"/>
+<circle cy="-78" r="64" fill="url(#gw)"/><rect x="-66" y="-96" width="14" height="36" rx="7" fill="#7d6be0"/><rect x="52" y="-96" width="14" height="36" rx="7" fill="#7d6be0"/>
+<rect x="-48" y="-116" width="96" height="74" rx="35" fill="#4b3fa3"/><rect x="-43" y="-111" width="86" height="64" rx="31" fill="url(#gg)"/><path class="brilho" d="M-29-90q8-13 23-13" stroke="#fff" stroke-width="8" fill="none"/><circle cx="24" cy="-66" r="8" fill="#ffd08a" opacity=".85"/>
+</g></g></svg></div>
+<div class="horizon"></div>
+<button id="mudo" aria-pressed="false" aria-label="Silenciar sons do app"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="o" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="x" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
+<div class="wrap"><h1 aria-label="Espaço Android"><span aria-hidden="true">Espaço</span><em aria-hidden="true"><b style="--i:0"><i>A</i></b><b style="--i:1"><i>n</i></b><b style="--i:2"><i>d</i></b><b style="--i:3"><i>r</i></b><b style="--i:4"><i>o</i></b><b style="--i:5"><i>i</i></b><b style="--i:6"><i>d</i></b></em></h1><p>Reviews, dicas e apps pra tirar mais do seu celular. Seu canal de tecnologia, com o João Viana.</p>
+<a class="btn" href="https://www.youtube.com/channel/UC9BMfT-NhMmPsPvCvkByp5w?sub_confirmation=1">Inscrever no canal</a><button class="btn alt so-site" id="b-inst">Baixar o app</button></div>
+</div>
+<div class="wrap" style="padding-top:12px"><div class="nums"><div><b data-n="18.7">18,7 mil</b><span class="soft small">inscritos</span></div><div><b data-n="70">70</b><span class="soft small">vídeos no canal</span></div><div><b data-n="47">47 mil</b><span class="soft small">views no mais visto</span></div></div></div>
+<div class="tape" aria-hidden="true"><div id="tape"></div></div>
+<div class="wrap so-site" id="instalar"><style>
+.inst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}.inst>div{border-radius:24px;padding:24px;background:var(--panel);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.inst>div:first-child{background:linear-gradient(120deg,#5a1fa6,#2b2fc4)}.inst h3{font:400 26px/1.2 Anton,Impact,sans-serif}.inst ol{margin:0;padding-left:20px}.inst .btn{margin-top:auto}.ios .inst>div:last-child{order:-1}
+@media(max-width:640px){.inst{grid-template-columns:minmax(0,1fr)}}
+</style><h2>Tenha o app no celular</h2><div class="inst">
+<div><h3>Android</h3><ol><li>Baixe o arquivo APK.</li><li>Abra o download e, se o celular pedir, permita instalar por este navegador.</li><li>Toque em Instalar.</li></ol><a class="btn" href="espaco-android.apk" download>Baixar APK (0,4 MB)</a></div>
+<div><h3>iPhone</h3><ol><li>Abra esta página no Safari.</li><li>Toque em Compartilhar.</li><li>Escolha Adicionar à Tela de Início e confirme.</li></ol><span class="soft small">Abre em tela cheia, com ícone, sem passar pela App Store.</span></div></div></div>
+<div class="wrap">
+<h2>Último vídeo</h2><div class="latest" id="latest"></div>
+</div>
+<div class="wrap"><div class="row between"><h2>Os mais vistos</h2><div class="arrows"><button class="icon" id="r-a" aria-label="Anterior">‹</button><button class="icon" id="r-p" aria-label="Próximo">›</button></div></div><div class="rank" id="top" tabindex="0" aria-label="Vídeos mais vistos"></div><a class="btn alt" href="#videos">Ver todos os vídeos</a></div>
+<div class="wrap"><h2>Fala comigo</h2><div class="nets">
+<a style="background:#2b2fc4" href="https://t.me/espacoandroidd"><b>Telegram</b><span class="small">Apps e downloads: @espacoandroidd</span></a>
+<a style="background:var(--violet)" href="https://t.me/EAOfertas"><b>Canal de ofertas</b><span class="small">Promoções no Telegram: @EAOfertas</span></a>
+<a style="background:#a81f6f" href="https://www.instagram.com/joaoviana_yt"><b>Instagram</b><span class="small">@joaoviana_yt</span></a></div></div>
+</section>
+
+<section id="v-videos" hidden>
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:22px 16px}
+.vid{position:relative}.vid>a:first-child{color:var(--ink);text-decoration:none;display:block}.vid h3{margin-top:10px;padding-right:48px}
+.cover{position:relative;display:block;aspect-ratio:16/9;border-radius:18px;overflow:hidden;container-type:inline-size;background:radial-gradient(circle at 78% 60%,#ffffff4d,#fff0 48%),linear-gradient(120deg,var(--c),color-mix(in srgb,var(--c) 45%,#090620))}
+.cover::before{content:"";position:absolute;right:-14%;top:-8%;height:116%;aspect-ratio:1;border-radius:50%;border:1.5px solid #ffffff40;box-shadow:0 0 0 7cqw #ffffff0d}
+.cover svg{position:absolute;right:2%;bottom:6%;height:80%;aspect-ratio:1;transition:transform .45s cubic-bezier(.2,1.6,.4,1)}
+.cover b{position:absolute;left:6%;top:9%;width:58%;font:400 11cqw/1.05 Anton,Impact,sans-serif;text-transform:uppercase;color:#fff}
+.cover i{position:absolute;left:6%;bottom:8%;background:#090620;border-radius:7px;padding:1px 8px;font:700 13px/1.6 Montserrat,sans-serif;color:var(--ink)}
+.play{position:absolute;left:calc(50% - 30px);top:calc(50% - 30px);width:60px;height:60px;border-radius:50%;background:#fff;opacity:0;transform:scale(.5);transition:.25s}.play::after{content:"";position:absolute;left:23px;top:18px;border:12px solid #0000;border-left:18px solid #1d1238;border-right:0}
+.vid,.vid .cover{transition:transform .3s}.vid a:hover .cover{transform:translateY(-5px)}a:hover>.cover svg{transform:scale(1.12) rotate(-6deg)}.vid a:hover .play{opacity:1;transform:none}
+.cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}.cover.on video{opacity:1}.cover.on .play{opacity:0!important}.cover.on i{z-index:1}
+.cover .bar{position:absolute;z-index:1;left:0;bottom:0;height:4px;width:100%;background:var(--moon);transform:scaleX(0);transform-origin:0 0}
+.go .vid{animation:in .5s backwards;animation-delay:calc(var(--i)*45ms)}
+.fav{position:absolute;right:0;bottom:0;width:44px;height:44px;border:0;background:none;cursor:pointer;padding:10px}
+.fav svg{display:block;width:24px;fill:none;stroke:var(--soft);stroke-width:2}.fav:active{transform:scale(.8)}.fav[aria-pressed=true] svg{animation:pop .4s;fill:var(--moon);stroke:var(--moon)}
+@keyframes pop{50%{transform:scale(1.4)}}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 3px 18px}.chips button{flex:none;min-height:44px;padding:6px 16px;border-radius:22px;border:0;background:var(--panel);cursor:pointer}.chips [aria-pressed=true]{background:var(--ink);color:#1d1238;font-weight:700}
+</style>
+<div class="wrap"><h1>Vídeos</h1><div style="margin-top:16px"><input id="busca" type="search" placeholder="Buscar: GCam, fone, música..." aria-label="Buscar vídeos"></div>
+<div class="chips" id="cats"></div><div class="grid" id="list"></div><p id="none" class="soft" hidden>Nada por aqui. Tenta outra palavra ou outro filtro.</p>
+<p class="soft small" style="margin-top:28px">Vídeos mais recentes do canal. Visualizações de dezembro de 2026. <a href="https://www.youtube.com/channel/UC9BMfT-NhMmPsPvCvkByp5w/videos">Ver tudo no YouTube</a></p></div>
+</section>
+
+<section id="v-baixar" hidden>
+<style>
+.dls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0 30px}
+.dl{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:center;padding:18px;border-radius:22px;background:var(--panel)}
+.dl>svg{width:76px}.dl h3{font:400 23px/1.15 Anton,Impact,sans-serif}.dl .row{margin-top:12px}
+.passos{border-radius:22px;padding:18px 22px;background:linear-gradient(110deg,#5a1fa6,#2b2fc4);margin-top:18px}.passos ol{margin:6px 0 0;padding-left:20px}
+.baixa{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:14px;color:var(--moon)}
+@media(max-width:760px){.dls{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="wrap"><h1>Baixar apps</h1><p class="soft" style="margin-top:8px">Os apps que aparecem nos vídeos, direto da Play Store ou da página de quem fez.</p>
+<div id="dl-filtro" class="row between" style="margin-top:18px" hidden><h2 id="dl-nome" style="font-size:22px"></h2><a class="btn alt" href="#baixar">Ver todos os apps</a></div>
+<div id="dl-lista"></div>
+<div class="passos"><h3>Baixou uma GCam? Faça assim</h3><ol><li>Na página que abrir, escolha a versão mais recente. Se não abrir no seu celular, teste outra da mesma lista.</li><li>Abra o arquivo e permita instalar por este navegador.</li><li>Veja no vídeo como configurar e carregar o XML.</li></ol></div></div>
+</section>
+
+<section id="v-dicas" hidden>
+<style>
+.tips{columns:2 320px;column-gap:16px;margin-top:20px}
+details{break-inside:avoid;background:var(--panel);border-radius:20px;margin-bottom:14px;padding:4px 18px;transition:background .3s}details[open]{background:#2a1f78}summary svg{flex:none;width:44px;height:44px;transition:transform .4s}summary:hover svg,details[open] summary svg{transform:scale(1.12) rotate(-8deg)}summary h3{flex:1}details[open]>:not(summary){animation:in .4s backwards}
+summary{cursor:pointer;padding:14px 0;list-style:none;display:flex;gap:14px;align-items:center}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 26px/1 Anton,sans-serif;color:var(--moon)}details[open] summary::after{content:"–"}
+details ol{margin:0;padding:0 0 14px 22px}details li{margin-bottom:8px}details p{padding-bottom:14px}.warn{color:var(--moon)}
+</style>
+<div class="wrap"><h1>Dicas de Android</h1><p class="soft" style="margin-top:8px">Os nomes dos menus mudam um pouco entre Samsung, Motorola e Xiaomi. Se não achar, use a busca das Configurações.</p><div class="tips" id="tips"></div></div>
+</section>
+
+<section id="v-ofertas" hidden>
+<style>
+#deals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.deal{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:center;padding:20px;border-radius:24px;background:var(--panel);transition:transform .3s}.deal:hover{transform:translateY(-4px)}
+.deal>svg{width:100%;height:auto;animation:bob 5s ease-in-out infinite alternate}.deal:nth-child(even)>svg{animation-delay:-2.5s}@keyframes bob{from{transform:translateY(-4px) rotate(-4deg)}to{transform:translateY(5px) rotate(4deg)}}
+.deal:first-child{grid-column:1/-1;grid-template-columns:minmax(110px,240px) minmax(0,1fr);background:linear-gradient(110deg,#5a1fa6,#2b2fc4)}.deal:first-child h3{font:400 clamp(28px,5vw,46px)/1.1 Anton,Impact,sans-serif}.deal:first-child .soft{color:var(--ink)}
+@media(max-width:760px){#deals{grid-template-columns:minmax(0,1fr)}.deal{grid-template-columns:92px minmax(0,1fr);gap:16px}.deal:first-child{grid-template-columns:110px minmax(0,1fr)}}
+.deal .row{margin-top:12px}.tg{background:var(--violet)}
+</style>
+<div class="tg"><div class="wrap row between"><div><h1>Ofertas</h1><p style="margin-top:6px">As promoções do canal saem no Telegram.</p></div><a class="btn" href="https://t.me/EAOfertas">Entrar no EAOfertas</a></div></div>
+<div class="wrap"><h2>Produtos do canal</h2><div id="deals"></div><p class="soft small" style="margin-top:20px">Links de afiliado: comprando por eles, o canal pode ganhar uma comissão. Confira preço e disponibilidade na loja antes de fechar.</p></div>
+</section>
+
+<section id="v-estudio" hidden>
+<style>
+.studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:20px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cal button{min-height:46px;border:0;border-radius:10px;background:var(--panel);cursor:pointer;padding:2px}.cal button{transition:transform .2s}.cal button:hover{transform:scale(1.08)}.cal .has{background:var(--moon);color:#1d1238;font-weight:700}.cal .hoje{box-shadow:inset 0 0 0 2px var(--ink)}
+.pauta{animation:in .4s backwards;background:var(--panel);border-radius:16px;padding:14px 16px;margin-bottom:10px}.pauta p{white-space:pre-wrap;overflow-wrap:anywhere}
+.pauta .row{margin-top:10px}.pauta select{width:auto;min-height:44px;padding:4px 10px}
+.link{border:0;background:none;min-height:44px;padding:0 8px;color:var(--moon);cursor:pointer}
+#form{background:var(--panel);border-radius:18px;padding:18px;margin-top:18px;display:grid;gap:12px}#form label{display:grid;gap:4px;font-size:14px}
+@media(max-width:700px){.studio{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="wrap"><div class="row between"><h1>Estúdio</h1><button class="btn" id="nova">Nova pauta</button></div><p class="soft" style="margin-top:6px">Só você vê esta aba.</p><a class="btn alt" style="margin-top:14px" href="https://espacoandroid.netlify.app/painel.html">Publicar vídeo ou app</a>
+<form id="form" hidden><label>Título do vídeo<input id="f-t" required maxlength="140"></label><div class="row"><label style="flex:1 1 150px">Data de gravação<input id="f-d" type="date"></label><label style="flex:1 1 150px">Etapa<select id="f-s"></select></label></div><label>Anotações<textarea id="f-n" rows="4" maxlength="4000" placeholder="Pontos pra falar, links, equipamento..."></textarea></label><div class="row"><button class="btn">Salvar</button><button type="button" class="btn alt" id="cancela">Cancelar</button></div></form>
+<div class="studio"><div><div class="row between" style="margin-bottom:12px"><button class="icon" id="ant" aria-label="Mês anterior">‹</button><h2 id="mes" style="font-size:22px"></h2><button class="icon" id="prox" aria-label="Próximo mês">›</button></div><div class="cal" id="cal"></div></div>
+<div><h2 style="margin-bottom:12px">Pautas</h2><p id="st" class="soft">Carregando suas pautas...</p><div id="pautas"></div></div></div></div>
+</section>
+</main>
+
+<style>
+.tabs{position:fixed;z-index:5;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100vw - 20px));background:#090620;border:1px solid var(--line);border-radius:26px;box-shadow:0 12px 34px #04021499;display:flex;padding:6px}
+.tabs a{position:relative;flex:1 1 0;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--soft);text-decoration:none;font-size:13px;border-radius:20px;transition:color .25s}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;transition:transform .35s cubic-bezier(.2,1.8,.4,1)}.tabs [aria-current]{color:#1d1238;font-weight:700}.tabs [aria-current] svg{transform:translateY(-1px) scale(1.12)}
+#ind{position:absolute;left:0;top:6px;bottom:6px;border-radius:20px;background:var(--moon);transition:transform .4s cubic-bezier(.3,1.3,.5,1),width .4s}
+#toast{position:fixed;z-index:6;left:50%;bottom:100px;transform:translateX(-50%);width:max-content;max-width:92vw;background:var(--ink);color:#1d1238;border-radius:14px;padding:6px 16px;display:flex;align-items:center;gap:8px}#toast button{color:#5a1fa6;font-weight:700}
+</style>
+<div id="toast" role="status" hidden></div>
+<nav class="tabs" aria-label="Principal"><span id="ind"></span>
+<a href="#inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Início</a>
+<a href="#videos"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="M10 9l5 3-5 3z"/></svg>Vídeos</a>
+<a href="#baixar"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10.5l5 5 5-5M4 20h16"/></svg>Baixar</a>
+<a href="#dicas"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8 15a7 7 0 1 1 8 0z"/></svg>Dicas</a>
+<a href="#ofertas"><svg viewBox="0 0 24 24"><path d="M3 3h9l9 9-9 9-9-9z"/><circle cx="8" cy="8" r="1.5"/></svg>Ofertas</a>
+<a href="#estudio" id="t-est" hidden><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 2v5M16 2v5"/></svg>Estúdio</a>
+</nav>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
+const yt=id=>'https://www.youtube.com/watch?v='+id;
+// Capa real do YouTube; sem internet, fica a ilustração
+const trocaCapa=e=>{const i=e.target;if(!i.dataset?.t||(e.type=='load'&&i.naturalWidth>200))return;if(i.src.includes('hq720'))i.src=`https://i.ytimg.com/vi/${i.dataset.t}/mqdefault.jpg`;else i.remove()};
+addEventListener('load',trocaCapa,true);addEventListener('error',trocaCapa,true);
+const ART={
+camera:'<rect x="6" y="24" width="88" height="64" rx="16" fill="url(#gw)"/><path d="M30 25l6-12h28l6 12z" fill="#8f86d6"/><circle cx="50" cy="56" r="28" fill="url(#gd)"/><circle cx="50" cy="56" r="21" fill="#090620"/><circle cx="50" cy="56" r="17" fill="url(#gg)"/><circle cx="50" cy="56" r="7" fill="#090620"/><circle cx="43" cy="48" r="5" fill="#fff"/><circle cx="83" cy="35" r="5" fill="url(#gm)"/>',
+fone:'<g><path d="M22 36h15v46a7.5 7.5 0 0 1-15 0z" fill="#b5ace6"/><path d="M10 28a18 18 0 0 1 36 0c0 12-6 20-18 20S10 40 10 28z" fill="url(#gw)"/><ellipse cx="38" cy="27" rx="6" ry="10" fill="url(#gd)"/><path d="M25 74h9" stroke="#ef9a55" stroke-width="4"/></g><g transform="matrix(-1 0 0 1 100 8)"><path d="M22 36h15v46a7.5 7.5 0 0 1-15 0z" fill="#b5ace6"/><path d="M10 28a18 18 0 0 1 36 0c0 12-6 20-18 20S10 40 10 28z" fill="url(#gw)"/><ellipse cx="38" cy="27" rx="6" ry="10" fill="url(#gd)"/><path d="M25 74h9" stroke="#ef9a55" stroke-width="4"/></g>',
+mic:'<rect x="8" y="50" width="84" height="42" rx="18" fill="url(#gw)"/><path d="M8 68h84" stroke="#8f86d6" stroke-width="2"/><circle cx="50" cy="38" r="31" fill="#090620"/><circle cx="50" cy="36" r="30" fill="url(#gd)"/><circle cx="50" cy="36" r="21" fill="none" stroke="#8f7bff" stroke-width="2"/><path d="M40 30v12M47 24v24M54 28v16M61 32v8" stroke="url(#gw)" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="81" r="4" fill="#ef9a55"/>',
+musica:'<circle cx="50" cy="50" r="45" fill="url(#gd)"/><g fill="none" stroke="#7d6be0" opacity=".6"><circle cx="50" cy="50" r="38"/><circle cx="50" cy="50" r="31"/><circle cx="50" cy="50" r="24"/></g><circle cx="50" cy="50" r="16" fill="url(#gm)"/><circle cx="50" cy="50" r="4" fill="#090620"/><path d="M62 70V28l28-7v38" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/><ellipse cx="54" cy="71" rx="11" ry="9" fill="#fff"/><ellipse cx="82" cy="61" rx="11" ry="9" fill="#fff"/>',
+celular:'<g transform="rotate(9 50 50)"><rect x="24" y="4" width="52" height="92" rx="11" fill="url(#gw)"/><rect x="28" y="8" width="44" height="84" rx="8" fill="url(#gg)"/><circle cx="50" cy="15" r="3" fill="#090620"/><circle cx="58" cy="44" r="15" fill="url(#gm)"/><path d="M28 70q22-18 44 0v14a8 8 0 0 1-8 8H36a8 8 0 0 1-8-8z" fill="#090620" opacity=".6"/><path d="M43 87h14" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></g>',
+estilo:'<rect x="8" y="8" width="39" height="39" rx="12" fill="url(#gm)"/><rect x="53" y="8" width="39" height="39" rx="12" fill="url(#gw)"/><rect x="8" y="53" width="39" height="39" rx="12" fill="url(#gg)"/><rect x="53" y="53" width="39" height="39" rx="12" fill="url(#gd)"/><circle cx="27" cy="27" r="9" fill="#fff"/><path d="M62 37l9-14 6 8 4-5 6 11z" fill="#3a22b0"/><path d="M20 82V65l15-4v17" fill="none" stroke="#fff" stroke-width="4"/><path d="M73 62v21M62 73h21" stroke="#ffd08a" stroke-width="5" stroke-linecap="round"/>',
+tomada:'<path d="M36 22V6M64 22V6" stroke="#8f86d6" stroke-width="7" stroke-linecap="round"/><rect x="18" y="20" width="64" height="56" rx="14" fill="url(#gw)"/><rect x="36" y="58" width="28" height="9" rx="4.5" fill="url(#gd)"/><path d="M54 28L40 45h9l-4 11 15-17h-9z" fill="#ef9a55"/><path d="M50 72v10q0 12 14 12h26" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>',
+raio:'<path d="M60 4L18 56h26l-8 40 46-56H54z" fill="url(#gm)"/>',
+espaco:'<rect x="10" y="14" width="80" height="22" rx="8" fill="url(#gw)"/><rect x="10" y="41" width="80" height="22" rx="8" fill="#b5ace6"/><rect x="10" y="68" width="80" height="22" rx="8" fill="url(#gg)"/><g fill="#ef9a55"><circle cx="77" cy="25" r="5"/><circle cx="77" cy="52" r="5"/><circle cx="77" cy="79" r="5"/></g>',
+bateria:'<rect x="38" y="4" width="24" height="12" rx="4" fill="#8f86d6"/><rect x="24" y="12" width="52" height="84" rx="13" fill="url(#gw)"/><rect x="31" y="19" width="38" height="70" rx="8" fill="#090620"/><rect x="35" y="58" width="30" height="27" rx="5" fill="url(#gm)"/>',
+sino:'<path d="M50 8c-20 0-28 15-28 32 0 22-12 26-12 36h80c0-10-12-14-12-36 0-17-8-32-28-32z" fill="url(#gm)"/><path d="M38 82a12 12 0 0 0 24 0z" fill="url(#gw)"/>',
+wifi:'<g fill="none" stroke="url(#gw)" stroke-width="10" stroke-linecap="round"><path d="M10 40q40-36 80 0"/><path d="M25 57q25-22 50 0"/></g><circle cx="50" cy="76" r="9" fill="url(#gm)"/>'};
+const svg=a=>`<svg viewBox="0 0 100 100" aria-hidden="true">${ART[a]}</svg>`;
+const COR={'Câmera':'#7a1fa8','Áudio':'#2b2fc4','Música':'#a81f6f','Análises':'#0f5f9c','Personalização':'#5a35c9'};
+// id, título, capa, categoria, desenho, visualizações, ano, duração
+const V=[
+['o0Jyx4cJUww','Microfone Hollyland Lark M2: vale o investimento?','Lark M2','Áudio','mic','274',2026,'20:07'],
+['70HDkBK84C4','SoundPeats Air 4: fone com cancelamento de ruído e multiponto','Air 4','Áudio','fone','635',2024,'15:54'],
+['yU2UCpOddMg','O melhor app para escutar música offline no Android (2024)','Música offline 2024','Música','musica','47 mil',2024,'6:46'],
+['PO12oY22TsI','GCam AGC 9.2: melhor que a câmera do iPhone + configuração','GCam AGC 9.2','Câmera','camera','9,7 mil',2024,'7:41'],
+['n9b-V6kN93Q','GCam LMC 8.8: essa você precisa ter','GCam LMC 8.8','Câmera','camera','15 mil',2024,'9:18'],
+['bp4aATqkKkY','GCam BSG 8.9 + XML do S21 e iPhone','GCam BSG 8.9','Câmera','camera','21 mil',2023,'5:30'],
+['8JAihqR9NWc','Melhores XMLs para GCam BSG 8.1: instalando e configurando','XMLs BSG 8.1','Câmera','camera','9,6 mil',2023,'9:31'],
+['RgmRR2ILXCY','GCam Parrot: frontal melhor que o iPhone + configurações','GCam Parrot','Câmera','camera','4,8 mil',2023,'8:31'],
+['-etXBToDzwE','InstaFlow 2023: estilo iPhone e novos comandos','InstaFlow','Personalização','estilo','4,1 mil',2023,'14:15'],
+['5zlZETQSu4E','GCam LMC Leica + melhores XMLs','GCam LMC Leica','Câmera','camera','8,9 mil',2023,'10:07'],
+['p5KaClJ4FU0','Não compre o S21 FE antes de ver esse vídeo','Galaxy S21 FE','Análises','celular','1,9 mil',2023,'18:55'],
+['y-xIP0FNn7E','GCam para o S21 FE: como configurar','GCam no S21 FE','Câmera','camera','9,3 mil',2023,'3:03'],
+['ci4Wo2zpppU','GCam BSG 8.1 + XML do iPhone 14','XML iPhone 14','Câmera','camera','36 mil',2023,'7:28'],
+['ua7Opw7xqJ0','O player de música da Xiaomi em qualquer Android','Player da Xiaomi','Música','musica','16 mil',2023,'5:26'],
+['E13YGKdf3_8','A melhor GCam de 2023 com HDR+','GCam com HDR+','Câmera','camera','7,8 mil',2023,'5:53'],
+['euT6j3Gd2oU','5 melhores players de música grátis para Android','5 players grátis','Música','musica','8,4 mil',2023,'11:09'],
+['LngGnnhrr_g','InstaPro atualizado 2023: bordas redondas e privacidade','InstaPro 2023','Personalização','estilo','1,3 mil',2023,'6:08'],
+['_5jZ0CLKCDg','O melhor app para escutar música offline no Android (2023)','Música offline 2023','Música','musica','12 mil',2023,'5:44'],
+['95TREQOd2_M','InstaPro: cores, fontes e qualidade máxima','InstaPro','Personalização','estilo','1,8 mil',2022,'6:50'],
+['8awGVdyFwP4','Melhor app para ouvir música online e offline (2022/2023)','Online e offline','Música','musica','8,8 mil',2022,'5:48'],
+['TZApEPLK0ZU','SoundPeats: top 2 fones sem fio baratos','Top 2 fones','Áudio','fone','236',2022,'9:26'],
+['W2sI3lj4-q0','SoundPeats Air 3 depois de 4 meses','Air 3: 4 meses depois','Áudio','fone','3,4 mil',2022,'10:40'],
+['JH_2JyKo7W8','Instander 16: avatar e stories de 1 minuto','Instander 16','Personalização','estilo','1 mil',2022,'11:58'],
+['hnlXUgsJk5s','O melhor app para escutar música offline no Android (2022)','Música offline 2022','Música','musica','36 mil',2022,'8:45'],
+['5lUVFiaPJks','SoundPeats Air 3: review e se vale a pena','Air 3','Áudio','fone','4,6 mil',2022,'15:07'],
+['OExaNZ7JrDU','Nox Lucky Wallpaper: wallpapers dinâmicos em Full HD','Wallpapers dinâmicos','Personalização','estilo','1,6 mil',2022,'8:19'],
+['egxy54RcL0Y','Zedge: como mudar toques de chamada e notificação','Toques com Zedge','Personalização','estilo','6,8 mil',2022,'7:14'],
+['T8-yMn_grfQ','Como liberar muito armazenamento no iPhone','Espaço no iPhone','Análises','celular','1,5 mil',2022,'10:54'],
+['w2qmQRhn5d0','Instander 15.3: Instagram do iPhone no Android','Instander 15.3','Personalização','estilo','2,9 mil',2022,'8:59'],
+['3PLEPQWP7Yk','Melhor aplicativo para ouvir músicas no Android e iOS (2022)','Android e iOS','Música','musica','14 mil',2022,'7:38']];
+// Downloads. chave = link curto (#baixar-chave) e liga o app ao vídeo
+const GC='https://www.celsoazevedo.com/files/android/google-camera/',PS='https://play.google.com/store/apps/details?id=';
+const DL=[
+['GCam LMC 8.8','lmc-88','Câmera','camera','Release 2, do Hasli',GC+'dev-hasli/f/dl19/'],
+['GCam AGC 9.2','agc-92','Câmera','camera','Versão 14, do BigKaka',GC+'dev-BigKaka/f/dl80/'],
+['GCam BSG 8.9','bsg-89','Câmera','camera','Versão 25, para Android 11 ou mais novo',GC+'dev-bsg/f/dl197/'],
+['GCam BSG 8.1','bsg-81','Câmera','camera','Versão GV2b, para Android 9 ou mais novo',GC+'dev-bsg/f/dl88a/'],
+['GCam LMC 8.4','lmc','Câmera','camera','Todas as versões do Hasli',GC+'dev-hasli/'],
+['GCam Go','gcam-go','Câmera','camera','Versão 3.3 do Shamim, mais leve',GC+'dev-shamim/f/dl14/'],
+['Camera2 API Probe','lmc-88 agc-92 bsg-89 bsg-81 lmc','Câmera','celular','Mostra se a câmera do seu celular aceita a GCam. Teste antes de baixar.',PS+'com.airbeat.device.inspector'],
+['Whatlisten','whatlisten','Música','musica','Player de música online e offline',PS+'br.com.music.wlisten2.app'],
+['Omnia','players','Música','musica','Um dos 5 players do vídeo',PS+'com.rhmsoft.omnia'],
+['Nyx Music Player','players','Música','musica','Um dos 5 players do vídeo',PS+'com.awedea.nyx'],
+['Salt Player','players','Música','musica','Um dos 5 players do vídeo',PS+'com.salt.music'],
+['Poweramp','players','Música','musica','Um dos 5 players do vídeo',PS+'com.maxmpz.audioplayer'],
+['Mi Music','mi-music','Música','musica','O player da Xiaomi. Pode não aparecer para todos os aparelhos.',PS+'com.miui.player'],
+['Zedge','zedge','Personalização','estilo','Toques, sons de notificação e papéis de parede',PS+'net.zedge.android']];
+const VD={'n9b-V6kN93Q':'lmc-88','PO12oY22TsI':'agc-92','bp4aATqkKkY':'bsg-89','ci4Wo2zpppU':'bsg-81','8JAihqR9NWc':'bsg-81','y-xIP0FNn7E':'bsg-81','5zlZETQSu4E':'lmc','E13YGKdf3_8':'gcam-go','8awGVdyFwP4':'whatlisten','_5jZ0CLKCDg':'whatlisten','hnlXUgsJk5s':'whatlisten','euT6j3Gd2oU':'players','ua7Opw7xqJ0':'mi-music','egxy54RcL0Y':'zedge'};
+const TIPS=[
+['Celular lento? Acelere as animações',['Abra Configurações > Sobre o telefone (na Samsung, entre também em Informações do software).','Toque 7 vezes em Número da versão até liberar o modo desenvolvedor.','Volte, entre em Opções do desenvolvedor e ache as três escalas de animação.','Troque de 1x para 0,5x nas três.'],'Não mexa nas outras opções sem saber o que fazem.'],
+['Libere espaço sem apagar suas fotos',['Em Configurações > Armazenamento, veja o que ocupa mais.','No WhatsApp, abra Configurações > Armazenamento e dados > Gerenciar armazenamento e apague vídeos grandes e repetidos.','No Files do Google, use a aba Limpar.','No Google Fotos, confirme que o backup terminou e só então toque em Liberar espaço.']],
+['Bateria acabando rápido',['Abra Configurações > Bateria e veja quais apps gastam mais.','Nos que você quase não usa, restrinja o uso em segundo plano.','Baixe a taxa de atualização para 60 Hz, se o aparelho deixar.','Ligue o brilho automático e reduza o tempo de tela ligada.']],
+['Instale a GCam e carregue um XML',['Descubra o processador do seu celular e procure uma versão da GCam feita para ele.','Instale, abra o app e dê as permissões de câmera e arquivos.','Copie o XML para a pasta de configurações daquela GCam.','Na câmera, toque duas vezes na área preta ao lado do botão de foto e escolha o XML.'],'A GCam modificada não é oficial. Baixe só de fonte que você conhece e desconfie se ela pedir acesso a SMS ou contatos.','PO12oY22TsI'],
+['Coloque um toque só seu',['Baixe o som no Zedge ou salve um MP3 no celular.','Abra Configurações > Som > Toque do telefone e escolha o arquivo.','Para um contato específico, edite o contato e procure a opção de toque.'],'','egxy54RcL0Y'],
+['Recupere uma notificação que você dispensou',['Abra Configurações > Notificações > Histórico de notificações.','Ative a opção. Ela existe do Android 11 para cima.','A partir daí, as notificações das últimas 24 horas ficam listadas ali.'],'Só aparece o que chegou depois de ativar.'],
+['Passe o Wi-Fi sem falar a senha',['Conecte na rede e abra Configurações > Wi-Fi.','Toque na engrenagem da rede e depois em Compartilhar ou Código QR.','A pessoa aponta a câmera e conecta. Funciona do Android 10 para cima.'],'Quem lê o código também consegue ver a senha.'],
+['Vai comprar usado? Confira antes de pagar',['Digite *#06# e compare o IMEI com o da caixa e da nota.','Consulte esse IMEI no serviço Celular Legal, da Anatel, para ver se está bloqueado.','Peça para o vendedor remover a conta Google e restaurar o aparelho na sua frente.','Teste câmera, microfone, alto-falante, carregamento e tela inteira.'],'','p5KaClJ4FU0']];
+const A='https://s.click.aliexpress.com/e/',DEALS=[
+['SoundPeats Air 4','fone','Fone sem borrachinha, com cancelamento de ruído e multiponto.',[['AliExpress',A+'_DDnL80J'],['Amazon','https://amzn.to/3WU1kac']],'70HDkBK84C4'],
+['SoundPeats Air 4 Lite','fone','A versão Lite do Air 4, em preto ou branco.',[['AliExpress',A+'_DeR8Yb5']]],
+['SoundPeats Air3 Deluxe HS','fone','Outro modelo sem borrachinha da linha Air.',[['AliExpress',A+'_DDQldkF'],['Amazon','https://amzn.to/4g3E428']]],
+['SoundPeats Air 3','fone','O fone que eu usei por 4 meses antes de dar a opinião final.',[['AliExpress',A+'_ABjulH']],'W2sI3lj4-q0'],
+['Carregador Baseus','tomada','O carregador indicado nos vídeos de GCam.',[['AliExpress',A+'_At2fMd']]]];
+
+let fav=[];try{fav=JSON.parse(localStorage.eaFav||'[]')}catch{}
+let cat='Todos';
+// Previews: arquivo previews/ID.mp4 (mudo, uns 6 s) e o ID nesta lista
+const CLIPES=[];
+const cover=v=>`<span class="cover"${CLIPES.includes(v[0])?` data-clip="${v[0]}"`:''} style="--c:${COR[v[3]]}">${svg(v[4])}<b>${v[2]}</b><img class="thumb" alt="" loading="lazy" src="https://i.ytimg.com/vi/${v[0]}/hq720.jpg" data-t="${v[0]}">${v[7]?`<i>${v[7]}</i>`:''}<span class="play"></span></span>`;
+const views=v=>(v[5]?v[5]+' visualizações, ':'')+v[6];
+const card=(v,i)=>`<article class="vid" style="--i:${Math.min(i||0,11)}"><a href="${yt(v[0])}">${cover(v)}<h3>${v[1]}</h3><span class="soft small">${views(v)}</span></a>${VD[v[0]]?`<a class="baixa" href="#baixar-${VD[v[0]]}" aria-label="Baixar o app do vídeo ${v[2]}">Baixar o app</a>`:''}<button class="fav" data-f="${v[0]}" aria-pressed="${fav.includes(v[0])}" aria-label="Salvar: ${v[1]}"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button></article>`;
+const baixar=k=>{const tem=k&&DL.some(d=>d[1].split(' ').includes(k)),r=tem?DL.filter(d=>d[1].split(' ').includes(k)):DL;
+$('dl-filtro').hidden=!tem;document.querySelector('.passos').hidden=!r.some(d=>d[2]=='Câmera');$('dl-nome').textContent=tem?(k=='players'?'Players do vídeo':r[0][0]):'';
+const item=d=>{const v=V.find(x=>VD[x[0]]&&VD[x[0]]==(tem?k:d[1]));return `<article class="dl">${svg(d[3])}<div><h3>${d[0]}</h3><p class="soft small">${d[4]}</p><div class="row"><a class="btn" href="${d[5]}"${d[6]?' download':''}>Baixar</a>${v?`<a href="${yt(v[0])}">Ver o vídeo</a>`:''}</div><p class="soft small" style="margin-top:8px">${d[6]?'Baixa direto do site'+(d[7]?', '+d[7]:''):d[5].startsWith(PS)?'Abre na Play Store':'Abre no '+d[5].split('/')[2].replace('www.','')}</p></div></article>`};
+$('dl-lista').innerHTML=tem?`<div class="dls">${r.map(item).join('')}</div>`:[...new Set(r.map(d=>d[2]))].map(c=>`<h2 style="margin-top:22px">${c}</h2><div class="dls">${r.filter(d=>d[2]==c).map(item).join('')}</div>`).join('')};
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const list=()=>{const q=norm($('busca').value).split(/\s+/),r=V.filter(v=>(cat=='Todos'||(cat=='Salvos'?fav.includes(v[0]):v[3]==cat))&&q.every(w=>norm(v[1]+' '+v[2]+' '+v[3]).includes(w)));
+$('list').innerHTML=r.map(card).join('');$('none').hidden=!!r.length;$('none').textContent=cat=='Salvos'&&!fav.length?'Você ainda não salvou nenhum vídeo. Toque no marcador ao lado do título.':'Nada por aqui. Tenta outra palavra ou outro filtro.';
+$('cats').innerHTML=['Todos','Salvos',...Object.keys(COR)].map(c=>`<button data-c="${c}" aria-pressed="${c==cat}">${c}</button>`).join('')};
+const num=s=>(parseFloat(s.replace(',','.'))||0)*(s.includes('mil')?1000:1);
+const top=()=>$('top').innerHTML=[...V].sort((a,b)=>num(b[5])-num(a[5])).slice(0,8).map((v,i)=>`<div><b aria-hidden="true">${i+1}</b>${card(v)}</div>`).join('');
+const ultimo=()=>{const l=V[0];$('latest').innerHTML=`<a href="${yt(l[0])}" aria-label="Assistir ${l[1]}">${cover(l)}</a><div><h3 style="font-size:20px">${l[1]}</h3><p class="soft" style="margin:8px 0 16px">${l[8]??'O menor microfone que já usei: unboxing, teste com e sem cancelamento de ruído e comparativo com o microfone do iPhone.'}</p><a class="btn" href="${yt(l[0])}">Assistir no YouTube</a></div>`};ultimo();
+$('tips').innerHTML=TIPS.map((t,i)=>`<details${i?'':' open'}><summary>${svg(['raio','espaco','bateria','camera','musica','sino','wifi','celular'][i])}<h3>${t[0]}</h3></summary><ol>${t[1].map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${t[2]?`<p class="warn small">${t[2]}</p>`:''}${t[3]?`<p><a href="${yt(t[3])}">Ver no vídeo</a></p>`:''}</details>`).join('');
+$('deals').innerHTML=DEALS.map(d=>`<article class="deal">${svg(d[1])}<div><h3>${d[0]}</h3><p class="soft">${d[2]}</p><div class="row">${d[3].map((k,i)=>`<a class="btn${i?' alt':''}" href="${k[1]}" rel="sponsored">${k[0]}</a>`).join('')}${d[4]?`<a href="${yt(d[4])}">Ver review</a>`:''}</div></div></article>`).join('');
+let s=7,h='';for(let i=0;i<90;i++){const r=()=>(s=(s*16807)%2147483647)/2147483647;h+=`<circle cx="${r()*1000|0}" cy="${r()*560|0}" r="${(.7+r()*1.6).toFixed(1)}" opacity="${(.3+r()*.7).toFixed(2)}"/>`}$('stars').innerHTML=h;
+$('tws').innerHTML=[[8,10],[22,6],[36,12],[56,58],[52,70],[62,12],[92,62],[46,5],[74,74],[96,40]].map((p,i)=>`<i class="tw" style="left:${p[0]}%;top:${p[1]}%;animation-delay:-${i*.7}s"></i>`).join('');
+$('tape').innerHTML=('Tech,Reviews,Unboxing,Tutoriais,GCam,Apps,Fones,Ofertas,'.repeat(4)).split(',').filter(Boolean).map(x=>`<span>${x}</span>`).join('');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!calm){const t0=performance.now(),ns=[...document.querySelectorAll('[data-n]')].map(e=>[e,e.textContent,+e.dataset.n]);
+const tick=t=>{const k=Math.min(1,Math.max(0,(t-t0)/1100)),z=1-(1-k)**3;ns.forEach(([e,x,n])=>e.textContent=k==1?x:Math.round(n*z)+(x.includes('mil')?' mil':''));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+const as=document.querySelector('.astro');if(!calm){as.addEventListener('pointerenter',()=>as.classList.add('gira'));as.addEventListener('animationend',e=>{if(e.animationName=='giro')as.classList.remove('gira')})}
+$('b-inst').onclick=()=>$('instalar').scrollIntoView({behavior:calm?'auto':'smooth'});
+const rk=$('top'),anda=d=>rk.scrollBy({left:d*348,behavior:calm?'auto':'smooth'});$('r-a').onclick=()=>anda(-1);$('r-p').onclick=()=>anda(1);
+rk.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();anda(d)}};
+top();list();
+document.addEventListener('click',e=>{const f=e.target.closest('[data-f]'),c=e.target.closest('[data-c]');
+if(f){const id=f.dataset.f;fav=fav.includes(id)?fav.filter(x=>x!=id):[...fav,id];try{localStorage.eaFav=JSON.stringify(fav)}catch{}
+document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',fav.includes(b.dataset.f)));if(cat=='Salvos')list()}
+if(c){cat=c.dataset.c;list();$('cats').querySelector('[aria-pressed=true]').focus()}});
+$('busca').oninput=()=>{$('list').classList.remove('go');list();snap()};
+
+// ---- previews: mouse em cima no computador, card no centro da tela no celular
+let ativo=null,espera;
+const para=()=>{clearTimeout(espera);if(!ativo)return;const c=ativo;ativo=null;c.classList.remove('on');const v=c.querySelector('video');v?.pause();setTimeout(()=>{if(c!==ativo){v?.remove();c.querySelector('.bar')?.remove()}},300)};
+const toca=(c,ms)=>{if(c===ativo)return;para();if(!c)return;ativo=c;espera=setTimeout(()=>{c.querySelectorAll('video,.bar').forEach(x=>x.remove());
+const v=document.createElement('video'),b=document.createElement('span');b.className='bar';v.muted=v.loop=v.playsInline=true;v.preload='auto';v.src='previews/'+c.dataset.clip+'.mp4';
+v.onplaying=()=>{if(c===ativo)c.classList.add('on')};v.ontimeupdate=()=>b.style.transform=`scaleX(${v.currentTime/v.duration||0})`;v.onerror=()=>{if(c===ativo)para()};c.append(v,b);v.play().catch(()=>{})},ms)};
+const clipe=e=>e.target.closest?.('.vid>a:first-child,.latest>a')?.querySelector('[data-clip]')||null;
+if(matchMedia('(hover:hover)').matches){document.addEventListener('pointerover',e=>toca(clipe(e),200));document.documentElement.addEventListener('pointerleave',para)}
+else if(!calm){let q;addEventListener('scroll',()=>{clearTimeout(q);q=setTimeout(()=>{const m=innerHeight*.42;const c=[...document.querySelectorAll('[data-clip]')].map(c=>[c,c.getBoundingClientRect()]).filter(([,x])=>x.height&&x.top>=0&&x.bottom<=innerHeight-90&&x.left>=0&&x.right<=innerWidth).sort((a,b)=>Math.abs(a[1].top+a[1].height/2-m)-Math.abs(b[1].top+b[1].height/2-m))[0];toca(c?.[0]||null,150)},180)},{passive:true,capture:true})}
+document.addEventListener('focusin',e=>toca(clipe(e),200));
+
+// ---- sons: curtos, baixos e só em resposta a um toque
+let mudo=false;try{mudo=localStorage.eaMudo=='1'}catch{}
+let ac;const VOL=.16;
+// cada nota: [frequência inicial, frequência final, começo, duração, força]
+const SONS={escolha:[[660,700,0,.05,.6]],botao:[[330,494,0,.09,1]],abre:[[440,587,0,.1,.8]],fecha:[[523,392,0,.1,.7]],
+salva:[[659,659,0,.09,.9],[988,988,.07,.16,.9]],tira:[[523,392,0,.13,.8]],pronto:[[523,523,0,.1,.8],[659,659,.08,.1,.8],[784,784,.16,.22,.9]],apaga:[[392,247,0,.18,.9]],giro:[[262,784,0,.45,.6],[784,523,.45,.35,.5]]};
+const som=n=>{if(mudo)return;try{ac??=new(window.AudioContext||window.webkitAudioContext)();if(ac.state!='running')ac.resume();
+for(const [a,b,t,d,f] of typeof n=='string'?SONS[n]:n){const o=ac.createOscillator(),g=ac.createGain(),i=ac.currentTime+t+.005;o.type='sine';o.frequency.setValueAtTime(a,i);o.frequency.exponentialRampToValueAtTime(b,i+d);
+g.gain.setValueAtTime(.0001,i);g.gain.exponentialRampToValueAtTime(VOL*f,i+.008);g.gain.exponentialRampToValueAtTime(.0001,i+d+.06);o.connect(g).connect(ac.destination);o.start(i);o.stop(i+d+.08)}}catch{}};
+const NOTAS=[392,440,494,523,587,659];
+document.addEventListener('click',e=>{const a=x=>e.target.closest(x);let x;
+if(a('#mudo'))return;
+if(x=a('.tabs a')){const f=NOTAS[[...document.querySelectorAll('.tabs a')].indexOf(x)];som([[f,f*1.02,0,.07,.9]])}
+else if(x=a('.fav'))som(x.getAttribute('aria-pressed')=='true'?'tira':'salva');
+else if(x=a('summary'))som(x.parentNode.open?'fecha':'abre');
+else if(a('.astro')){som('giro');if(!calm)as.classList.add('gira')}
+else if(a('[data-c],.icon,[data-d]'))som('escolha');
+else if(a('.btn,.baixa,.vid>a,.latest>a,.nets a')&&!a('#form [type=submit],#form .btn:not(.alt)'))som('botao')},true);
+const mb=$('mudo'),pintaMudo=()=>{mb.setAttribute('aria-pressed',mudo)};pintaMudo();
+mb.onclick=()=>{mudo=!mudo;try{localStorage.eaMudo=mudo?'1':'0'}catch{}pintaMudo();som('abre')};
+
+// ---- navegação
+let dono=false;
+const ind=()=>{const a=document.querySelector('.tabs [aria-current]');if(a){$('ind').style.width=a.offsetWidth+'px';$('ind').style.transform=`translateX(${a.offsetLeft}px)`}};
+const go=()=>{para();let p=location.hash.slice(1);if(/^baixar(-|$)/.test(p)){baixar(p.slice(7));p='baixar'}if(!$('v-'+p)||(p=='estudio'&&!dono))p='inicio';
+document.querySelectorAll('main>section').forEach(x=>x.hidden=x.id!='v-'+p);
+document.querySelectorAll('.tabs a').forEach(a=>a.hash=='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('list').classList.add('go');ind();scrollTo(0,0)};
+addEventListener('hashchange',go);go();
+// Vídeos e apps publicados pelo painel ficam em conteudo.json
+const ARTE={'Câmera':'camera','Áudio':'fone','Música':'musica','Análises':'celular','Personalização':'estilo'};
+fetch('conteudo.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(c=>{if(!c?.videos?.length)return;
+for(const v of [...c.videos].reverse()){if(!/^[\w-]{11}$/.test(v.id)||!COR[v.cat])continue;const k=V.findIndex(x=>x[0]==v.id);if(k>=0)V.splice(k,1);
+V.unshift([v.id,esc(v.titulo),esc(v.capa||v.titulo),v.cat,ARTE[v.cat],'',esc(v.ano),esc(v.dur),esc(v.desc)]);
+const ch=/^[a-z0-9-]+$/.test(v.chave)?v.chave:'';for(const a of [...(v.apps||[])].reverse()){const meu=/^arquivos\/[\w.-]+$/.test(a.url);if(!ch||!(meu||/^https:\/\//.test(a.url)))continue;
+VD[v.id]=ch;DL.unshift([esc(a.nome),ch,v.cat,ARTE[v.cat],esc(a.nota),esc(a.url),meu,esc(a.tam)])}}
+ultimo();top();list();if(/^#baixar/.test(location.hash))baixar(location.hash.slice(8))}).catch(()=>{});const dockRO=new ResizeObserver(ind);document.querySelectorAll('.tabs a').forEach(a=>dockRO.observe(a));
+
+// ---- estúdio (só o dono, dados privados)
+const ET=['Ideia','Roteiro','Gravar','Editar','Publicado'];
+let P=[],col=null,edit=null,ref=new Date(),tt;ref.setDate(1);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const opts=x=>ET.map(e=>`<option${e==x?' selected':''}>${e}</option>`).join('');$('f-s').innerHTML=opts('Ideia');
+const toast=(m,undo)=>{clearTimeout(tt);const t=$('toast');t.textContent=m;if(undo){const b=document.createElement('button');b.className='link';b.textContent='Desfazer';b.onclick=()=>{t.hidden=true;undo()};t.append(b)}t.hidden=false;tt=setTimeout(()=>t.hidden=true,6000)};
+const tenta=async f=>{try{await f();return true}catch(e){toast('Não consegui salvar. Confira a internet e tente de novo.');return false}};
+const draft=()=>({open:!$('form').hidden,edit,t:$('f-t').value,d:$('f-d').value,s:$('f-s').value,n:$('f-n').value,q:$('busca').value,cat});
+const snap=()=>window.claude?.hot?.snapshot?.(draft);
+const abre=(p={},id=null)=>{edit=id;$('f-t').value=p.t||'';$('f-d').value=p.d||'';$('f-s').value=p.s||'Ideia';$('f-n').value=p.n||'';$('form').hidden=false;snap()};
+const fecha=()=>{edit=null;$('form').reset();$('form').hidden=true;snap()};
+const cal=()=>{$('mes').textContent=ref.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});const y=ref.getFullYear(),m=ref.getMonth(),n=new Date(y,m+1,0).getDate(),hj=iso(new Date());
+let o=['D','S','T','Q','Q','S','S'].map(d=>`<span class="soft small">${d}</span>`).join('')+'<span></span>'.repeat(ref.getDay());
+for(let i=1;i<=n;i++){const k=iso(new Date(y,m,i)),q=P.filter(p=>p.d==k).length;o+=`<button data-d="${k}" class="${q?'has':''}${k==hj?' hoje':''}" aria-label="Dia ${i}${q?`, ${q} pauta${q>1?'s':''}`:''}">${i}</button>`}$('cal').innerHTML=o};
+const pautas=()=>{const r=[...P].sort((a,b)=>(a.s=='Publicado')-(b.s=='Publicado')||(a.d||'9').localeCompare(b.d||'9'));$('st').hidden=!!r.length;$('st').textContent='Nenhuma pauta ainda. Toque em Nova pauta ou num dia do calendário pra marcar a primeira gravação.';
+$('pautas').innerHTML=r.map(p=>`<article class="pauta" id="p-${esc(p.id)}"><h3>${esc(p.t)}</h3><span class="soft small">${p.d?esc(new Date(p.d+'T12:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})):'Sem data'}</span>${p.n?`<p class="small" style="margin-top:6px">${esc(p.n)}</p>`:''}<div class="row"><select data-s="${esc(p.id)}" aria-label="Etapa">${opts(p.s)}</select><button class="link" data-e="${esc(p.id)}">Editar</button><button class="link" data-x="${esc(p.id)}">Excluir</button></div></article>`).join('');cal()};
+const corpo=p=>({t:p.t,d:p.d||'',s:p.s,n:p.n||''});
+$('nova').onclick=()=>{abre();$('f-t').focus()};$('cancela').onclick=fecha;
+$('form').oninput=()=>snap();
+$('form').onsubmit=async e=>{e.preventDefault();const p={t:$('f-t').value.trim(),d:$('f-d').value,s:$('f-s').value,n:$('f-n').value.trim()};if(!p.t||!col)return;const b=e.submitter;if(b)b.disabled=true;
+const ok=await tenta(()=>col.doc(edit||'p'+Date.now().toString(36)).set(p));if(b)b.disabled=false;if(ok){fecha();som('pronto');toast('Pauta salva.')}};
+$('ant').onclick=()=>{ref.setMonth(ref.getMonth()-1);cal()};$('prox').onclick=()=>{ref.setMonth(ref.getMonth()+1);cal()};
+$('cal').onclick=e=>{const d=e.target.dataset.d;if(!d)return;const p=P.find(x=>x.d==d);if(p)$('p-'+p.id)?.scrollIntoView({block:'center'});else{abre({d,s:'Gravar'});$('f-t').focus()}};
+$('pautas').onchange=e=>{const id=e.target.dataset.s;if(id)tenta(()=>col.doc(id).update({s:e.target.value}))};
+$('pautas').onclick=async e=>{const b=e.target.dataset,p=P.find(x=>x.id==(b.e||b.x));if(!p)return;if(b.e){abre(p,p.id);$('form').scrollIntoView({block:'center'});$('f-t').focus()}
+if(b.x&&await tenta(()=>col.doc(p.id).delete()))som('apaga'),toast('Pauta excluída.',()=>tenta(()=>col.doc(p.id).set(corpo(p))))};
+const start=d=>{if(d?.q){$('busca').value=d.q}if(d?.cat)cat=d.cat;list();if(d?.open)abre(d,d.edit)};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+(async()=>{try{const user=await window.claude?.use?.('user');if(!((await user?.isOwner())??false))return;
+dono=true;$('t-est').hidden=false;cal();if(location.hash=='#estudio')go();
+const db=await window.claude.use('db'),id=await user.id();if(!db||!id)throw 0;col=db.collection('data/users/'+id);
+const t=setTimeout(()=>$('st').textContent='Está demorando. Confira a internet e reabra o app.',10000);
+col.onSnapshot(s=>{clearTimeout(t);P=s.docs.map(x=>({...x.data(),id:x.id}));pautas()},()=>{clearTimeout(t);$('st').hidden=false;$('st').textContent='Não consegui carregar suas pautas. Reabra o app.'});
+}catch{$('st').textContent='As pautas não carregaram. Reabra o app.'}})();
+}
+</script>
+</body>
+</html>
