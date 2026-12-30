@@ -9,6 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Espaço Android">
 <script src="ponte.js"></script>
+<script>try{if(localStorage.eaModo=='claro')document.documentElement.dataset.modo='claro'}catch{}</script>
 <style>
 @font-face{font-family:Anton;src:url(anton.woff2)}
 @font-face{font-family:Montserrat;font-weight:500;src:url(montserrat-500.woff2)}
@@ -22,14 +23,14 @@ main>section:not(#v-inicio){padding-top:var(--topo)}#v-ofertas{background:linear
 html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 h1,h2{font:400 36px/1.08 Anton,Impact,sans-serif;margin:0;letter-spacing:.01em}h2{font-size:28px}h3{font-size:17px;line-height:1.3;margin:0}p{margin:0}
-a{color:var(--moon)}button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--moon);outline-offset:2px}
+a{color:var(--acc)}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 [hidden]{display:none!important}
 .wrap{max-width:1120px;margin:auto;padding:28px max(16px,4vw)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 20px;border:0;border-radius:23px;background:var(--moon);color:#1d1238;font-weight:700;text-decoration:none;cursor:pointer;position:relative;overflow:hidden;transition:transform .2s}
 .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#fff0 35%,#fff9 50%,#fff0 65%);transform:translateX(-110%)}.btn:hover{transform:translateY(-2px)}.btn:hover::after{transform:translateX(110%);transition:transform .6s}.btn:active{transform:scale(.96)}
 @keyframes in{from{opacity:0;transform:translateY(18px)}}
-.btn.alt{background:#33287f;color:var(--ink)}
+.btn.alt{background:var(--alt);color:var(--ink)}
 .soft{color:var(--soft)}.small{font-size:14px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.between{justify-content:space-between}
 input,select,textarea{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--deep);font-size:16px}
@@ -57,7 +58,7 @@ input,select,textarea{width:100%;min-height:48px;padding:10px 14px;border:1px so
 @keyframes letra{from{opacity:0;transform:translateY(.45em) rotate(6deg)}}
 .hero .wrap{pointer-events:none}.hero .wrap>*{pointer-events:auto}.hero h1{cursor:default}
 .hero h1 i{display:inline-block;font-style:normal;transition:transform .55s cubic-bezier(.2,2,.4,1),color .5s}
-.hero h1 b:hover i{transform:translateY(-.1em) rotate(-5deg);color:var(--moon);transition-duration:.15s}
+.hero h1 b:hover i{transform:translateY(-.1em) rotate(-5deg);color:var(--acc);transition-duration:.15s}
 .hero h1 b:hover+b i,.hero h1 b:has(+b:hover) i{transform:translateY(-.045em);transition-duration:.2s}
 .astro{cursor:pointer}.astro:hover .wave{animation-duration:.45s}.giro{transform-origin:0 20px}.gira .giro{animation:giro 1.1s cubic-bezier(.4,0,.2,1)}
 @keyframes giro{0%{transform:none}15%{transform:translateY(14px) scale(.96)}60%{transform:translateY(-34px) rotate(300deg) scale(1.1)}100%{transform:rotate(360deg)}}
@@ -80,7 +81,7 @@ input,select,textarea{width:100%;min-height:48px;padding:10px 14px;border:1px so
 .hero h1{font-size:clamp(76px,13vw,150px);line-height:.95;text-transform:uppercase}
 .hero h1 span{display:block;font:700 .22em/1.6 Montserrat,sans-serif;letter-spacing:.32em}
 .hero p{max-width:min(21em,42vw);font-size:18px}.hero .wrap>*{animation:in .7s backwards}.hero .wrap>:nth-child(2){animation-delay:.12s}.hero .wrap>:nth-child(3){animation-delay:.22s}
-.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center}.nums b{display:block;font:400 clamp(30px,6vw,54px)/1.1 Anton,Impact,sans-serif;color:var(--moon)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center}.nums b{display:block;font:400 clamp(30px,6vw,54px)/1.1 Anton,Impact,sans-serif;color:var(--acc)}
 .tape{overflow:hidden;background:var(--violet);padding:12px 0;transform:rotate(-1.2deg) scale(1.02);margin:14px 0}.tape div{display:flex;width:max-content;animation:tape 26s linear infinite}.tape span{font:400 20px/1.3 Anton,Impact,sans-serif;text-transform:uppercase;padding-right:44px;white-space:nowrap}
 @keyframes tape{to{transform:translateX(-50%)}}
 .latest{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;margin-top:18px;border-radius:26px;overflow:hidden;background:var(--panel)}
@@ -149,9 +150,9 @@ input,select,textarea{width:100%;min-height:48px;padding:10px 14px;border:1px so
 .cover .bar{position:absolute;z-index:1;left:0;bottom:0;height:4px;width:100%;background:var(--moon);transform:scaleX(0);transform-origin:0 0}
 .go .vid{animation:in .5s backwards;animation-delay:calc(var(--i)*45ms)}
 .fav{position:absolute;right:0;bottom:0;width:44px;height:44px;border:0;background:none;cursor:pointer;padding:10px}
-.fav svg{display:block;width:24px;fill:none;stroke:var(--soft);stroke-width:2}.fav:active{transform:scale(.8)}.fav[aria-pressed=true] svg{animation:pop .4s;fill:var(--moon);stroke:var(--moon)}
+.fav svg{display:block;width:24px;fill:none;stroke:var(--soft);stroke-width:2}.fav:active{transform:scale(.8)}.fav[aria-pressed=true] svg{animation:pop .4s;fill:var(--acc);stroke:var(--acc)}
 @keyframes pop{50%{transform:scale(1.4)}}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 3px 18px}.chips button{flex:none;min-height:44px;padding:6px 16px;border-radius:22px;border:0;background:var(--panel);cursor:pointer}.chips [aria-pressed=true]{background:var(--ink);color:#1d1238;font-weight:700}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 3px 18px}.chips button{flex:none;min-height:44px;padding:6px 16px;border-radius:22px;border:0;background:var(--panel);cursor:pointer}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
 </style>
 <div class="wrap"><h1>Vídeos</h1><div style="margin-top:16px"><input id="busca" type="search" placeholder="Buscar: GCam, fone, música..." aria-label="Buscar vídeos"></div>
 <div class="chips" id="cats"></div><div class="grid" id="list"></div><p id="none" class="soft" hidden>Nada por aqui. Tenta outra palavra ou outro filtro.</p>
@@ -164,7 +165,7 @@ input,select,textarea{width:100%;min-height:48px;padding:10px 14px;border:1px so
 .dl{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:center;padding:18px;border-radius:22px;background:var(--panel)}
 .dl>svg{width:76px}.dl h3{font:400 23px/1.15 Anton,Impact,sans-serif}.dl .row{margin-top:12px}
 .passos{border-radius:22px;padding:18px 22px;background:linear-gradient(110deg,#5a1fa6,#2b2fc4);margin-top:18px}.passos ol{margin:6px 0 0;padding-left:20px}
-.baixa{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:14px;color:var(--moon)}
+.baixa{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:14px;color:var(--acc)}
 @media(max-width:760px){.dls{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="wrap"><h1>Baixar apps</h1><p class="soft" style="margin-top:8px">Os apps que aparecem nos vídeos, direto da Play Store ou da página de quem fez.</p>
@@ -176,10 +177,10 @@ input,select,textarea{width:100%;min-height:48px;padding:10px 14px;border:1px so
 <section id="v-dicas" hidden>
 <style>
 .tips{columns:2 320px;column-gap:16px;margin-top:20px}
-details{break-inside:avoid;background:var(--panel);border-radius:20px;margin-bottom:14px;padding:4px 18px;transition:background .3s}details[open]{background:#2a1f78}summary svg{flex:none;width:44px;height:44px;transition:transform .4s}summary:hover svg,details[open] summary svg{transform:scale(1.12) rotate(-8deg)}summary h3{flex:1}details[open]>:not(summary){animation:in .4s backwards}
+details{break-inside:avoid;background:var(--panel);border-radius:20px;margin-bottom:14px;padding:4px 18px;transition:background .3s}details[open]{background:var(--panel2)}summary svg{flex:none;width:44px;height:44px;transition:transform .4s}summary:hover svg,details[open] summary svg{transform:scale(1.12) rotate(-8deg)}summary h3{flex:1}details[open]>:not(summary){animation:in .4s backwards}
 summary{cursor:pointer;padding:14px 0;list-style:none;display:flex;gap:14px;align-items:center}summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font:400 26px/1 Anton,sans-serif;color:var(--moon)}details[open] summary::after{content:"–"}
-details ol{margin:0;padding:0 0 14px 22px}details li{margin-bottom:8px}details p{padding-bottom:14px}.warn{color:var(--moon)}
+summary::after{content:"+";font:400 26px/1 Anton,sans-serif;color:var(--acc)}details[open] summary::after{content:"–"}
+details ol{margin:0;padding:0 0 14px 22px}details li{margin-bottom:8px}details p{padding-bottom:14px}.warn{color:var(--acc)}
 </style>
 <div class="wrap"><h1>Dicas de Android</h1><p class="soft" style="margin-top:8px">Os nomes dos menus mudam um pouco entre Samsung, Motorola e Xiaomi. Se não achar, use a busca das Configurações.</p><div class="tips" id="tips"></div></div>
 </section>
@@ -204,7 +205,7 @@ details ol{margin:0;padding:0 0 14px 22px}details li{margin-bottom:8px}details p
 .cal button{min-height:46px;border:0;border-radius:10px;background:var(--panel);cursor:pointer;padding:2px}.cal button{transition:transform .2s}.cal button:hover{transform:scale(1.08)}.cal .has{background:var(--moon);color:#1d1238;font-weight:700}.cal .hoje{box-shadow:inset 0 0 0 2px var(--ink)}
 .pauta{animation:in .4s backwards;background:var(--panel);border-radius:16px;padding:14px 16px;margin-bottom:10px}.pauta p{white-space:pre-wrap;overflow-wrap:anywhere}
 .pauta .row{margin-top:10px}.pauta select{width:auto;min-height:44px;padding:4px 10px}
-.link{border:0;background:none;min-height:44px;padding:0 8px;color:var(--moon);cursor:pointer}
+.link{border:0;background:none;min-height:44px;padding:0 8px;color:var(--acc);cursor:pointer}
 #form{background:var(--panel);border-radius:18px;padding:18px;margin-top:18px;display:grid;gap:12px}#form label{display:grid;gap:4px;font-size:14px}
 @media(max-width:700px){.studio{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -216,12 +217,29 @@ details ol{margin:0;padding:0 0 14px 22px}details li{margin-bottom:8px}details p
 </main>
 
 <style>
-.tabs{position:fixed;z-index:5;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100vw - 20px));background:#090620;border:1px solid var(--line);border-radius:26px;box-shadow:0 12px 34px #04021499;display:flex;padding:6px}
+.tabs{position:fixed;z-index:5;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100vw - 20px));background:var(--tab);border:1px solid var(--line);border-radius:26px;box-shadow:0 12px 34px var(--somb);display:flex;padding:6px}
 .tabs a{position:relative;flex:1 1 0;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--soft);text-decoration:none;font-size:13px;border-radius:20px;transition:color .25s}
 .tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;transition:transform .35s cubic-bezier(.2,1.8,.4,1)}.tabs [aria-current]{color:#1d1238;font-weight:700}.tabs [aria-current] svg{transform:translateY(-1px) scale(1.12)}
 #ind{position:absolute;left:0;top:6px;bottom:6px;border-radius:20px;background:var(--moon);transition:transform .4s cubic-bezier(.3,1.3,.5,1),width .4s}
-#toast{position:fixed;z-index:6;left:50%;bottom:100px;transform:translateX(-50%);width:max-content;max-width:92vw;background:var(--ink);color:#1d1238;border-radius:14px;padding:6px 16px;display:flex;align-items:center;gap:8px}#toast button{color:#5a1fa6;font-weight:700}
+#toast{position:fixed;z-index:6;left:50%;bottom:100px;transform:translateX(-50%);width:max-content;max-width:92vw;background:var(--ink);color:var(--bg);border-radius:14px;padding:6px 16px;display:flex;align-items:center;gap:8px}#toast button{color:var(--tb);font-weight:700}
 </style>
+<style>
+/* Modo claro. As áreas roxas ficam roxas nos dois modos, então guardam as cores de texto claras. */
+:root{--acc:#ffd08a;--alt:#33287f;--panel2:#2a1f78;--tab:#090620;--tb:#5a1fa6;--somb:#04021499}
+:root[data-modo=claro]{color-scheme:light;--bg:#f4f0ff;--deep:#fff;--panel:#fff;--line:#cdc1f2;--ink:#1d1238;--soft:#5b5086;--moon:#ffc163;--acc:#6b21c8;--alt:#dfd4ff;--panel2:#e9e1ff;--tab:#fff;--tb:#ffd08a;--somb:#3a1f8033}
+.hero,.tape,.tg,.nets a,.passos,.cover,.inst>div:first-child,.deal:first-child{--ink:#f5f2ff;--soft:#c3bbec;--acc:#ffd08a;--alt:#33287f;color:var(--ink)}
+[data-modo=claro] .hero{background:radial-gradient(60% 80% at 8% 20%,#a63be8,#a63be800),radial-gradient(50% 70% at 70% 90%,#6a63ff,#6a63ff00),linear-gradient(110deg,#6a22c9,#3a30c4 70%)}
+[data-modo=claro] :is(.dl,.latest,details,.deal,.pauta,#form,.inst>div,.chips button,.icon,.cal button){box-shadow:0 1px 0 #cdc1f2,0 6px 20px #3a1f8014}
+[data-modo=claro] .rank>div>b{-webkit-text-stroke-color:#9a84ea}
+[data-modo=claro] body::before{content:"";position:fixed;z-index:4;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#5a1fa6}
+#tema{position:absolute;z-index:3;right:12px;top:calc(12px + env(safe-area-inset-top,0px));width:44px;height:44px;border:0;border-radius:50%;background:var(--panel);cursor:pointer;padding:11px;transition:transform .2s}#tema:active{transform:scale(.9)}
+#tema svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[data-modo=claro] #tema .sol,:root:not([data-modo=claro]) #tema .lua{display:none}
+body:has(#v-inicio:not([hidden])) #tema{background:#090620a6;color:#f5f2ff}#mudo{right:64px}
+@media(max-width:1260px){.tg .wrap,#v-estudio>.wrap>.between{padding-right:68px}}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+</style>
+<button id="tema" aria-label="Mudar para o modo claro"><svg viewBox="0 0 24 24"><g class="sol"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></g><path class="lua" d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg></button>
 <div id="toast" role="status" hidden></div>
 <nav class="tabs" aria-label="Principal"><span id="ind"></span>
 <a href="#inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Início</a>
@@ -386,6 +404,12 @@ else if(x=a('summary'))som(x.parentNode.open?'fecha':'abre');
 else if(a('.astro')){som('giro');if(!calm)as.classList.add('gira')}
 else if(a('[data-c],.icon,[data-d]'))som('escolha');
 else if(a('.btn,.baixa,.vid>a,.latest>a,.nets a')&&!a('#form [type=submit],#form .btn:not(.alt)'))som('botao')},true);
+// Modo claro e escuro: abre em círculo a partir do botão e fica salvo no aparelho
+const tb=$('tema'),raiz=document.documentElement,claro=()=>raiz.dataset.modo=='claro';
+const pintaTema=()=>{tb.setAttribute('aria-label',claro()?'Mudar para o modo escuro':'Mudar para o modo claro');const m=document.querySelector('meta[name=theme-color]');if(m)m.content=claro()?'#5a1fa6':'#0e0a30'};pintaTema();
+tb.onclick=()=>{const novo=claro()?'escuro':'claro',vai=()=>{if(novo=='escuro')delete raiz.dataset.modo;else raiz.dataset.modo='claro';pintaTema()},r=tb.getBoundingClientRect(),x=r.x+22,y=r.y+22;
+if(calm||!document.startViewTransition)vai();else document.startViewTransition(vai).ready.then(()=>raiz.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${Math.hypot(Math.max(x,innerWidth-x),innerHeight)}px at ${x}px ${y}px)`]},{duration:550,easing:'ease-in-out',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});
+try{localStorage.eaModo=novo}catch{}};
 const mb=$('mudo'),pintaMudo=()=>{mb.setAttribute('aria-pressed',mudo)};pintaMudo();
 mb.onclick=()=>{mudo=!mudo;try{localStorage.eaMudo=mudo?'1':'0'}catch{}pintaMudo();som('abre')};
 
